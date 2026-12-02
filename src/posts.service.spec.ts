@@ -12,11 +12,21 @@ describe('PostsService', () => {
     postsService.create({ text: 'Some pre-existing post' });
   });
 
-  it('should add a new post', () => {
-    // реализуйте тест-кейс
+    it('should add a new post', () => {
+    const createdPost = postsService.create(post);
+
+    expect(createdPost).toEqual({
+      ...post,
+      id: '2',
+      date: expect.any(String),
+    });
   });
 
   it('should find a post', () => {
-    // реализуйте тест-кейс
+    const createdPost = postsService.create(post);
+
+    const foundPost = postsService.find(createdPost.id);
+
+    expect(foundPost).toEqual(createdPost);
   });
 });
